@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Store | المتجر الرسمي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --logo: #008cff;
+            --discord: #5865F2;
+            --dark: #0a0b10;
+            --card: rgba(22, 23, 28, 0.95);
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--dark);
+            color: white;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            background-image: url('https://www.transparenttextures.com/patterns/stardust.png');
+        }
+
+        /* --- شاشة الصلاة على النبي (ملء الشاشة) --- */
+        #intro-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle, #1a1c1e 0%, #0a0b10 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            transition: 1s ease-in-out;
+            text-align: center;
+        }
+        
+        .prayer-box {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 60px 40px;
+            border-radius: 40px;
+            border: 3px solid var(--logo);
+            box-shadow: 0 0 50px var(--logo);
+            max-width: 800px;
+            width: 90%;
+        }
+
+        .prayer-box h1 { font-size: 3.5rem; color: var(--logo); margin-bottom: 30px; }
+
+        .enter-btn {
+            background: var(--logo);
+            color: white;
+            border: none;
+            padding: 15px 60px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 20px var(--logo);
+            transition: 0.3s;
+        }
+        .enter-btn:hover { transform: scale(1.1); }
+
+        header { text-align: center; padding: 50px 20px; }
+        header h1 { font-size: 3.5rem; color: var(--logo); margin: 0; }
+
+        .tabs-container { display: flex; justify-content: center; gap: 15px; margin-bottom: 40px; flex-wrap: wrap; }
+        .tab-button {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid var(--logo);
+            color: var(--logo);
+            padding: 12px 25px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .tab-button.active { background: var(--logo); color: black; }
+
+        /* تنسيق الحاوية الرئيسية لقسم كيف أشتري */
+#how .how-container {
+    text-align: center;
+    background: var(--card);
+    padding: 50px;
+    border-radius: 25px;
+    border: 1px solid var(--logo);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* تنسيق النصوص داخل القسم */
+#how h2 {
+    color: var(--logo);
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+}
+
+#how p {
+    color: #ccc;
+    margin-bottom: 30px;
+}
+
+/* تنسيق زر اليوتيوب */
+.youtube-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    background: #FF0000; /* لون يوتيوب الأحمر */
+    color: white;
+    text-decoration: none;
+    padding: 18px 45px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    border-radius: 15px;
+    transition: all 0.4s ease;
+    box-shadow: 0 8px 15px rgba(255, 0, 0, 0.3);
+    border: 2px solid transparent;
+}
+
+/* تأثير عند تمرير الماوس فوق الزر */
+.youtube-btn:hover {
+    transform: translateY(-5px) scale(1.03);
+    background: #cc0000;
+    box-shadow: 0 12px 25px rgba(255, 0, 0, 0.5);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* تأثير أيقونة التشغيل (مثل المثلث) */
+.youtube-btn span {
+    font-size: 1.6rem;
+    transition: 0.3s;
+}
+
+.youtube-btn:hover span {
+    transform: rotate(10deg);
+}
+
+/* ملاحظة أسفل الزر */
+.footer-note {
+    margin-top: 25px;
+    color: #888;
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+        .tab-content { 
+            display: none; 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            padding: 20px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.5s ease-out;
+        }
+        .tab-content.active { display: block; opacity: 1; transform: translateY(0); }
+
+        .grid-layout { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); 
+            gap: 30px; 
+        }
+        
+        .product-card {
+            background: var(--card);
+            border-radius: 25px;
+            border: 1px solid rgba(255, 207, 103, 0.2);
+            overflow: hidden;
+            transition: 0.4s;
+            text-align: center;
+            padding-bottom: 20px;
+        }
+        .product-card:hover { transform: translateY(-15px); border-color: var(--logo); box-shadow: 0 10px 40px rgba(0, 140, 255, 0.1); }
+        
+        .img-container { width: 100%; height: 220px; background: #1a1a1a; overflow: hidden; }
+        .img-container img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+
+        .product-info { padding: 20px; }
+        .product-info h3 { font-size: 1.5rem; margin-bottom: 10px; }
+        .price { font-size: 2rem; color: var(--logo); font-weight: 900; display: block; }
+        .code { font-size: 0.8rem; color: #888; background: #000; padding: 4px 12px; border-radius: 6px; }
+
+        .buy-now-btn {
+            display: inline-block;
+            background: var(--discord);
+            color: white;
+            text-decoration: none;
+            padding: 15px 40px;
+            border-radius: 12px;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        .buy-now-btn:hover { background: #4752c4; transform: scale(1.05); }
+
+    </style>
+</head>
+<body>
+
+    <div id="intro-overlay">
+        <div class="prayer-box">
+            <div style="font-size: 4rem; margin-bottom: 20px;">🌙</div>
+            <h1>اللهم صلِ وسلم على نبينا محمد</h1>
+            <button class="enter-btn" onclick="enterSite()">عليه أفضل الصلاة والسلام</button>
+        </div>
+    </div>
+
+    <header>
+        <h1>Nova Store</h1>
+        <p style="color: #888;">حياك الله في متجر نوفا ستور الرسمي لخدمات الدسكورد والبرمجة.</p>
+    </header>
+
+    <div class="tabs-container">
+        <button class="tab-button active" onclick="showTab(event, 'bots')">البوتات</button>
+        <button class="tab-button" onclick="showTab(event, 'dev')">البرمجة</button>
+        <button class="tab-button" onclick="showTab(event, 'copy')">النسخ</button>
+        <button class="tab-button" onclick="showTab(event, 'setup')">بناء سيرفرات</button>
+        <button class="tab-button" onclick="showTab(event, 'how')">كيف اشتري؟</button>
+    </div>
+
+    <div id="bots" class="tab-content active">
+        <div class="grid-layout">
+            <div class="product-card">
+                <div class="img-container"><img src="https://cdn.discordapp.com/attachments/1472980367672873050/1473012187390935243/logo.jpg?ex=6994a900&is=69935780&hm=4fafc227f44ba1a5ffdf775ebd9b6f818e6faed2341414126ff2eb503d566a22&" alt="Bot"></div>
+                <div class="product-info"><h3>بوت ترقية و توظيف</h3><h5>البوت هذا لاأي قسم تريدة قطاعات او ادارة او اي شيء يحتوي على [ترقية-كسر-توظيف-تحذير] كل امر يوظف الشخص و الترقية يرقيه من رتبة لرتبة بشكل احترافي , للمزيد من المعلومات اضغط الشراء الان و افتجح تذكرة استفسار</h5><span class="price">8$</span><span class="code">#BOT-01</span><br><a href="https://discord.com/channels/1472974062820003973/1472980241701011607" target="_blank" class="buy-now-btn">اشتري الآن</a></div>
+            </div>
+            <div class="product-card">
+                <div class="img-container"><img src="https://cdn.discordapp.com/attachments/1472980367672873050/1473012187390935243/logo.jpg?ex=6994a900&is=69935780&hm=4fafc227f44ba1a5ffdf775ebd9b6f818e6faed2341414126ff2eb503d566a22&" alt="Bot"></div>
+                <div class="product-info"><h3>بوت نظام ادارة</h3><h5>بوت كيك و بان و تايم اوت</h5><span class="price">5$</span><span class="code">#BOT-02</span><br><a href="https://discord.com/channels/1472974062820003973/1472980241701011607" target="_blank" class="buy-now-btn">اشتري الآن</a></div>
+            </div>
+            <div class="product-card">
+                <div class="img-container"><img src="https://cdn.discordapp.com/attachments/1472980367672873050/1473012187390935243/logo.jpg?ex=6994a900&is=69935780&hm=4fafc227f44ba1a5ffdf775ebd9b6f818e6faed2341414126ff2eb503d566a22&" alt="Bot"></div>
+                <div class="product-info"><h3>Coming Soon >>.</h3><span class="price">5$</span><span class="code">#BOT-03</span><br><a href="https://discord.com/channels/1472974062820003973/1472980241701011607" target="_blank" class="buy-now-btn">اشتري الآن</a></div>
+            </div>
+            <div class="product-card">
+                <div class="img-container"><img src="https://cdn.discordapp.com/attachments/1472980367672873050/1473012187390935243/logo.jpg?ex=6994a900&is=69935780&hm=4fafc227f44ba1a5ffdf775ebd9b6f818e6faed2341414126ff2eb503d566a22&" alt="Bot"></div>
+                <div class="product-info"><h3>Coming Soon >>.</h3><span class="price">5$</span><span class="code">#BOT-04</span><br><a href="https://discord.com/channels/1472974062820003973/1472980241701011607" target="_blank" class="buy-now-btn">اشتري الآن</a></div>
+            </div>
+            <div class="product-card">
+                <div class="img-container"><img src="https://cdn.discordapp.com/attachments/1472980367672873050/1473012187390935243/logo.jpg?ex=6994a900&is=69935780&hm=4fafc227f44ba1a5ffdf775ebd9b6f818e6faed2341414126ff2eb503d566a22&" alt="Bot"></div>
+                <div class="product-info"><h3>Coming Soon >>.</h3><span class="price">5$</span><span class="code">#BOT-05</span><br><a href="https://discord.com/channels/1472974062820003973/1472980241701011607" target="_blank" class="buy-now-btn">اشتري الآن</a></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="dev" class="tab-content">
+        <div class="grid-layout">
+            <div class="product-card">
+                <div class="img-container"><img src="https://cdn.discordapp.com/attachments/1472980367672873050/1473012187390935243/logo.jpg?ex=6994a900&is=69935780&hm=4fafc227f44ba1a5ffdf775ebd9b6f818e6faed2341414126ff2eb503d566a22&" alt="Dev"></div>
+                <div class="product-info"><h3>برمجة بعض الاشياء بسيرفر</h3><span class="price">5$</span><span class="code">#DV-01</span><br><a href="https://discord.com/channels/1472974062820003973/1472980241701011607" target="_blank" class="buy-now-btn">اشتري الآن</a></div>
+            </div>
+            <div class="product-card">
+                <div class="img-container"><img src="https://cdn.discordapp.com/attachments/1472980367672873050/1473012187390935243/logo.jpg?ex=6994a900&is=69935780&hm=4fafc227f44ba1a5ffdf775ebd9b6f818e6faed2341414126ff2eb503d566a22&" alt="Dev"></div>
+                <div class="product-info"><h3>برمجة الرولات</h3><span class="price">9$</span><span class="code">#DV-02</span><br><a href="https://discord.com/channels/1472974062820003973/1472980241701011607" target="_blank" class="buy-now-btn">اشتري الآن</a></div>
+            </div>
+            <div class="product-card">
+                <div class="img-container"><img src="https://cdn.discordapp.com/attachments/1472980367672873050/1473012187390935243/logo.jpg?ex=6994a900&is=69935780&hm=4fafc227f44ba1a5ffdf775ebd9b6f818e6faed2341414126ff2eb503d566a22&" alt="Dev"></div>
+                <div class="product-info"><h3>برمجة رومات بالبرميشن</h3><span class="price">11$</span><span class="code">#DV-03</span><br><a href="https://discord.com/channels/1472974062820003973/1472980241701011607" target="_blank" class="buy-now-btn">اشتري الآن</a></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="copy" class="tab-content">
+        <div class="grid-layout">
+            <div class="product-card">
+                <div class="img-container"><img src="https://cdn.discordapp.com/attachments/1472980367672873050/1473012187390935243/logo.jpg?ex=6994a900&is=69935780&hm=4fafc227f44ba1a5ffdf775ebd9b6f818e6faed2341414126ff2eb503d566a22&" alt="Copy"></div>
+                <div class="product-info"><h3>نسخ سيرفر</h3><h5>نسخ اي سيرفر تريدة بالبرميشن و بكل شيء بتسليم الملكية</h5><span class="price">10$</span><span class="code">#CP-01</span><br><a href="https://discord.com/channels/1472974062820003973/1472980241701011607" target="_blank" class="buy-now-btn">اشتري الآن</a></div>
+            </div>
+            <div class="product-card">
+                <div class="img-container"><img src="https://cdn.discordapp.com/attachments/1472980367672873050/1473012187390935243/logo.jpg?ex=6994a900&is=69935780&hm=4fafc227f44ba1a5ffdf775ebd9b6f818e6faed2341414126ff2eb503d566a22&" alt="Copy"></div>
+                <div class="product-info"><h3>شراء اداة النسخ</h3><span class="price">22$</span><span class="code">#CP-02</span><br><a href="https://discord.com/channels/1472974062820003973/1472980241701011607" target="_blank" class="buy-now-btn">اشتري الآن</a></div>
+            </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="setup" class="tab-content">
+        <div class="grid-layout">
+            <div class="product-card">
+                <div class="img-container"><img src="https://cdn.discordapp.com/attachments/1472980367672873050/1473012187390935243/logo.jpg?ex=6994a900&is=69935780&hm=4fafc227f44ba1a5ffdf775ebd9b6f818e6faed2341414126ff2eb503d566a22&" alt="Setup"></div>
+                <div class="product-info"><h3>سيرفر متكامل</h3><h5>سوف يتم انشاء لك سيرفر بجميع الاشياء و يكون بشكل خاص </h5><span class="price">20$</span><span class="code">#ST-01</span><br><a href="https://discord.com/channels/1472974062820003973/1472980241701011607" target="_blank" class="buy-now-btn">اشتري الآن</a></div>
+            </div>
+            </div>
+        </div>
+    </div>
+
+     <div id="how" class="tab-content">
+        <div style="text-align: center; background: var(--card); padding: 40px; border-radius: 25px; border: 1px solid var(--logo);">
+            <h2>طريقة الطلب والشراء</h2>
+            <p style="color: #ccc; font-size: 1.1rem; margin-bottom: 30px;">لضمان تجربة شراء سهلة، قمنا بإعداد فيديو شرح تفصيلي لك.</p>
+            
+            <div class="video-btn-container">
+                <a href="https://www.youtube.com/watch?v=B1zxS-CpKgo" target="_blank" class="youtube-btn">
+                    <span>▶</span> مشاهدة فيديو الشرح على يوتيوب
+                </a>
+                <p style="margin-top: 15px; color: #888; font-size: 0.9rem;">(سيفتح الفيديو في صفحة جديدة)</p>
+            </div>
+        </div>
+    </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function enterSite() {
+            try {
+                const msg = new SpeechSynthesisUtterance("اللهم صلي وسلم على نبينا محمد");
+                msg.lang = 'ar-SA';
+                window.speechSynthesis.speak(msg);
+            } catch (e) {}
+
+            document.getElementById('intro-overlay').style.opacity = '0';
+            setTimeout(() => { document.getElementById('intro-overlay').style.display = 'none'; }, 1000);
+        }
+
+        function showTab(evt, tabId) {
+            let contents = document.getElementsByClassName("tab-content");
+            for (let i = 0; i < contents.length; i++) {
+                contents[i].classList.remove("active");
+                contents[i].style.display = "none";
+            }
+            let buttons = document.getElementsByClassName("tab-button");
+            for (let i = 0; i < buttons.length; i++) { buttons[i].classList.remove("active"); }
+            
+            const target = document.getElementById(tabId);
+            target.style.display = "block";
+            setTimeout(() => { target.classList.add("active"); }, 50);
+            evt.currentTarget.classList.add("active");
+        }
+    </script>
+</body>
+</html>
